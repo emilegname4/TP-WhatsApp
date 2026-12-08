@@ -1,0 +1,24 @@
+.mensaje {
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.mensaje-contacto {
+  background-color: #ffffff;
+  align-self: flex-start;
+}
+
+.mensaje-yo {
+  background-color: #d9fdd3;
+  align-self: flex-end;
+}
+
+.mensaje-hora {
+  display: block;
+  font-size: 11px;
+  color: #54656f;
+  text-align: right;
+  margin-top: 4px;
+}
