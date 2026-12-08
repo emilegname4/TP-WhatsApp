@@ -1,0 +1,18 @@
+/* Estilos generales de toda la página */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f0f2f5; /* gris muy claro, como el fondo de WhatsApp Web */
+  color: #111b21;            /* casi negro: buen contraste sobre fondo claro */
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
