@@ -1,7 +1,26 @@
+import { useState } from 'react'
 import Mensaje from './Mensaje.jsx'
 import './Chat.css'
 
 function Chat({ contacto }) {
+  const [mensajes, setMensajes] = useState(contacto.mensajes)
+  const [texto, setTexto] = useState("")
+
+  function enviarMensaje(e) {
+    e.preventDefault()
+    if (texto.trim() === "") return
+
+    const nuevoMensaje = {
+      id: Date.now(),
+      texto: texto,
+      autor: "yo",
+      hora: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false })
+    }
+
+    setMensajes([...mensajes, nuevoMensaje])
+    setTexto("")
+  }
+
   return (
     <div className="chat">
       <header className="chat-header">
@@ -10,10 +29,21 @@ function Chat({ contacto }) {
       </header>
 
       <div className="chat-mensajes">
-        {contacto.mensajes.map((mensaje) => (
+        {mensajes.map((mensaje) => (
           <Mensaje key={mensaje.id} mensaje={mensaje} />
         ))}
       </div>
+
+      <form className="chat-form" onSubmit={enviarMensaje}>
+        <input
+          type="text"
+          placeholder="Escribí un mensaje"
+          aria-label="Mensaje"
+          value={texto}
+          onChange={(e) => setTexto(e.target.value)}
+        />
+        <button type="submit">Enviar</button>
+      </form>
     </div>
   )
 }
