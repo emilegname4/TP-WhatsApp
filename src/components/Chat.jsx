@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useState, useContext } from 'react'
+import { Link } from 'react-router-dom'
+import { ContactosContext } from '../context/ContactosContext.jsx'
 import Mensaje from './Mensaje.jsx'
 import './Chat.css'
-import { Link } from 'react-router-dom'
 
 function Chat({ contacto }) {
-  const [mensajes, setMensajes] = useState(contacto.mensajes)
+  const { agregarMensaje } = useContext(ContactosContext)
   const [texto, setTexto] = useState("")
 
   function enviarMensaje(e) {
@@ -18,7 +19,7 @@ function Chat({ contacto }) {
       hora: new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false })
     }
 
-    setMensajes([...mensajes, nuevoMensaje])
+    agregarMensaje(contacto.id, nuevoMensaje)
     setTexto("")
   }
 
@@ -31,7 +32,7 @@ function Chat({ contacto }) {
       </header>
 
       <div className="chat-mensajes">
-        {mensajes.map((mensaje) => (
+        {contacto.mensajes.map((mensaje) => (
           <Mensaje key={mensaje.id} mensaje={mensaje} />
         ))}
       </div>
