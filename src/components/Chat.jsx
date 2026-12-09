@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Mensaje from './Mensaje.jsx'
 import './Chat.css'
+import { Link } from 'react-router-dom'
 
 function Chat({ contacto }) {
   const [mensajes, setMensajes] = useState(contacto.mensajes)
@@ -24,6 +25,7 @@ function Chat({ contacto }) {
   return (
     <div className="chat">
       <header className="chat-header">
+        <Link to="/" className="chat-volver" aria-label="Volver a contactos">←</Link>
         <img className="chat-avatar" src={contacto.avatar} alt={contacto.nombre} />
         <h2>{contacto.nombre}</h2>
       </header>

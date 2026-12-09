@@ -58,3 +58,9 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+.chat-volver {
+  font-size: 22px;
+  text-decoration: none;
+  color: #54656f;
+}

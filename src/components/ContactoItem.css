@@ -5,6 +5,8 @@
   padding: 12px 16px;
   background-color: #ffffff;
   border-bottom: 1px solid #e9edef;
+  text-decoration: none;
+  color: inherit;
 }
 
 .contacto-avatar {
