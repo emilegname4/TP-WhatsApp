@@ -16,3 +16,22 @@ img {
   display: block;
   max-width: 100%;
 }
+
+#root {
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 480px) {
+  .inicio-titulo {
+    font-size: 18px;
+    padding: 12px;
+  }
+
+  .mensaje {
+    max-width: 85%;
+  }
+}
