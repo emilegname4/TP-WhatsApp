@@ -1,16 +1,49 @@
-# React + Vite
+# Mi WhatsApp
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web de mensajería inspirada en WhatsApp, desarrollada como trabajo práctico final del módulo Frontend de la Diplomatura en Programación Web Full Stack (UTN).
 
-Currently, two official plugins are available:
+Link de la app publicada: https://tp-whats-app.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Desafío elegido
 
-## React Compiler
+Desarrollar una aplicación de mensajería similar a WhatsApp, con una lista de contactos y una pantalla de chat para cada uno, donde se puedan enviar mensajes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Funcionalidades
 
-## Expanding the ESLint configuration
+- Lista de contactos con foto, nombre, último mensaje y hora.
+- Buscador de contactos por nombre, usando parámetros de búsqueda en la URL (?buscar=).
+- Pantalla de chat para cada contacto (/chat/:id), con burbujas diferenciadas para los mensajes enviados y recibidos.
+- Formulario para enviar mensajes nuevos, que se agregan al chat y actualizan el último mensaje en la lista.
+- Diseño responsivo, de 320 px a 2000 px.
+- Estilos accesibles, con buen contraste de colores y etiquetas para lectores de pantalla.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tecnologías y librerías
+
+- React (con Vite)
+- React Router (react-router-dom): rutas, useParams y useSearchParams
+- Context API de React, para compartir los contactos y los mensajes entre páginas
+- useState, para el manejo de estados
+- CSS con Flexbox y media queries
+- Vercel, para el despliegue
+
+## Estructura del proyecto
+
+- src/components: ContactoItem, Chat y Mensaje
+- src/context: ContactosContext (estado compartido)
+- src/data: contactos.js (datos de ejemplo)
+- src/pages: Inicio (lista y buscador) y ChatPage (chat de un contacto)
+- src/App.jsx: definición de las rutas
+- src/main.jsx: punto de entrada
+
+## Cómo ejecutarlo localmente
+
+npm install
+npm run dev
+
+## Dificultades
+
+- Trabajar desde dos computadoras distintas, lo que resolví usando Git y GitHub (git clone, git push y git pull).
+- Entender cómo pasar datos entre componentes con props, y por qué los mensajes se perdían al cambiar de página, lo que resolví con Context.
+- Entender cómo funciona el estado (useState) y por qué la página se recargaba al enviar el formulario, lo que resolví con e.preventDefault().
+- Diferenciar los mensajes enviados y recibidos con colores y posiciones distintas, usando un ternario para elegir la clase CSS.
+- Un error por diferencias entre mayúsculas y minúsculas en el nombre de un archivo, que podía romper el despliegue en Vercel.
