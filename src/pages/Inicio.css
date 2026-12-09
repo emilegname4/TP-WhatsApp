@@ -1,0 +1,22 @@
+.inicio-titulo {
+  font-size: 22px;
+  padding: 16px;
+  background-color: #008069;
+  color: #ffffff;
+}
+
+.buscador {
+  display: block;
+  width: calc(100% - 32px);
+  margin: 12px 16px;
+  padding: 10px 14px;
+  border: 1px solid #d1d7db;
+  border-radius: 20px;
+  font-size: 15px;
+}
+
+.sin-resultados {
+  padding: 16px;
+  color: #54656f;
+  text-align: center;
+}
